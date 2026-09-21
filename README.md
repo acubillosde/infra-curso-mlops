@@ -16,7 +16,7 @@ por cada uno sin necesidad.
 - El monorepo del curso (`curso-mlops` / `curso-mlops-soluciones`) --
   clónalo como hermano (mismo directorio padre).
 - Cada repositorio de caso extraído de `03-casos-harvard/`
-  (`caso-A-banca`, `caso-B-retail`, etc.) -- mismo requisito: hermano en
+  (`caso-A-banca-estudiante`, `caso-A-banca-solucion`, etc.) -- mismo requisito: hermano en
   el mismo directorio padre.
 
 **Y al revés: este repo depende de `curso-mlops`.** El contenedor de
@@ -26,6 +26,8 @@ Airflow (`infra/docker/docker-compose.yml`) monta
 que los DAGs puedan importar `04-stack-tecnico/*/src` y leer
 `datasets-sinteticos/`. Si tu checkout no sigue ese layout de hermanos,
 ajusta esa línea antes de `docker compose up -d`.
+
+Además monta los cinco repos de caso, también como hermanos, en `/opt/airflow/casos/<caso>` (por ejemplo `../caso-A-banca-estudiante` → `/opt/airflow/casos/caso-A-banca`). La variante se elige con `CASO_VARIANTE` en `infra/docker/.env` (`estudiante` por defecto; `solucion` es solo para el docente). El repo debe estar en la rama `nivel-2-cicd` o posterior, que es donde vive el DAG (`proyecto-analitico/pipelines/dag_reentrenamiento.py`) que importa el paquete desde esa ruta.
 
 Todas las rutas relativas en READMEs, notebooks y scripts que dicen
 `infra/docker/...` asumen que este repo está clonado como

@@ -45,6 +45,16 @@ x-airflow-common: &airflow-common
     # Ajusta esta ruta si tu checkout de curso-mlops no es un hermano
     # directo de infra-curso-mlops.
     - ../../../curso-mlops:/opt/airflow/curso-mlops
+    # Repos de caso (hermanos de este repo). Los DAGs de proyecto-analitico/
+    # pipelines/ importan el paquete de su caso desde /opt/airflow/casos/<caso>/.
+    # La variante (estudiante | solucion) se elige con CASO_VARIANTE en .env;
+    # el repo debe estar en la rama nivel-2-cicd o posterior (ahí vive el DAG).
+    # Si un repo no existe en el host, Docker crea una carpeta vacía en su lugar.
+    - ../../../caso-A-banca-${CASO_VARIANTE:-estudiante}:/opt/airflow/casos/caso-A-banca
+    - ../../../caso-B-retail-${CASO_VARIANTE:-estudiante}:/opt/airflow/casos/caso-B-retail
+    - ../../../caso-C-startup-fintech-${CASO_VARIANTE:-estudiante}:/opt/airflow/casos/caso-C-startup-fintech
+    - ../../../caso-D-salud-${CASO_VARIANTE:-estudiante}:/opt/airflow/casos/caso-D-salud
+    - ../../../caso-E-manufactura-${CASO_VARIANTE:-estudiante}:/opt/airflow/casos/caso-E-manufactura
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     postgres:
