@@ -19,6 +19,14 @@ por cada uno sin necesidad.
   (`caso-A-banca`, `caso-B-retail`, etc.) -- mismo requisito: hermano en
   el mismo directorio padre.
 
+**Y al revés: este repo depende de `curso-mlops`.** El contenedor de
+Airflow (`infra/docker/docker-compose.yml`) monta
+`../../../curso-mlops:/opt/airflow/curso-mlops` -- es decir, asume que
+`curso-mlops` está clonado como hermano de `infra-curso-mlops`, para
+que los DAGs puedan importar `04-stack-tecnico/*/src` y leer
+`datasets-sinteticos/`. Si tu checkout no sigue ese layout de hermanos,
+ajusta esa línea antes de `docker compose up -d`.
+
 Todas las rutas relativas en READMEs, notebooks y scripts que dicen
 `infra/docker/...` asumen que este repo está clonado como
 `infra-curso-mlops/` junto a quien lo referencia, es decir la ruta
