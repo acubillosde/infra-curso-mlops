@@ -37,11 +37,14 @@ x-airflow-common: &airflow-common
     - ./airflow/dags:/opt/airflow/dags
     - ./airflow/logs:/opt/airflow/logs
     - ./airflow/plugins:/opt/airflow/plugins
-    # Monta el repo completo para que los DAGs puedan importar el codigo
-    # de `04-stack-tecnico/*/src`, leer los CSV de `datasets-sinteticos/`,
+    # Monta el repo curso-mlops completo (hermano de este repo,
+    # infra-curso-mlops) para que los DAGs puedan importar el codigo de
+    # `04-stack-tecnico/*/src`, leer los CSV de `datasets-sinteticos/`,
     # y (en el caso del lab de Nivel 2) escribir su log local de
     # decisiones de promocion -- sin duplicar nada dentro de infra/docker.
-    - ../..:/opt/airflow/curso-mlops
+    # Ajusta esta ruta si tu checkout de curso-mlops no es un hermano
+    # directo de infra-curso-mlops.
+    - ../../../curso-mlops:/opt/airflow/curso-mlops
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     postgres:
