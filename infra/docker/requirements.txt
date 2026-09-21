@@ -1,0 +1,42 @@
+# Dependencias comunes para los labs del curso de MLOps
+# Cada carpeta de /04-stack-tecnico puede requerir paquetes adicionales
+# especificos (ver su propio requirements.txt si existe).
+
+# Ciencia de datos / ML base
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+matplotlib==3.9.0
+seaborn==0.13.2
+
+# Tracking y versionado (Nivel 1)
+mlflow==2.14.1
+dvc==3.51.2
+
+# Bodega de datos (Postgres) -- generadores de datasets-sinteticos y
+# labs/notebooks que consultan raw_<caso>/staging_<caso>/curated_<caso>
+# (ver infra/gobernanza-accesos.md)
+sqlalchemy==2.0.31
+psycopg2-binary==2.9.9
+
+# Almacenamiento de objetos (MinIO) -- solo Caso E (manufactura), donde
+# las lecturas de sensores viven como CSV en MinIO en vez de Postgres.
+minio==7.2.20
+
+# Monitoreo y drift (Nivel 3)
+evidently==0.4.33
+shap==0.52.0
+
+# Serving (Nivel 3)
+bentoml==1.3.1
+
+# Notebooks y utilidades
+jupyterlab==4.2.3
+python-dotenv==1.0.1
+requests==2.32.3
+pyyaml==6.0.3
+typer==0.20.0
+
+# Testing y calidad
+pytest==8.2.2
+flake8==7.1.0

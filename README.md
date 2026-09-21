@@ -1,0 +1,37 @@
+# infra-curso-mlops
+
+Infraestructura compartida del curso MLOps: el stack local de Postgres +
+Airflow + MLflow (`infra/docker/`), los scripts de ETL raw→curated por
+caso (`infra/etl-raw-a-curated/`), la política de gobernanza de accesos
+(`infra/gobernanza-accesos.md`) y la referencia de CI (`infra/github-actions/`).
+
+Vive en su propio repositorio porque es **un solo stack compartido por
+los 5 casos** (una sola instancia de Postgres con un schema por caso,
+un solo Airflow) -- no se puede partir limpiamente por caso, y
+duplicarlo en cada repo de caso multiplicaría el mismo Postgres/Airflow
+por cada uno sin necesidad.
+
+## Quién depende de este repo
+
+- El monorepo del curso (`curso-mlops` / `curso-mlops-soluciones`) --
+  clónalo como hermano (mismo directorio padre).
+- Cada repositorio de caso extraído de `03-casos-harvard/`
+  (`caso-A-banca`, `caso-B-retail`, etc.) -- mismo requisito: hermano en
+  el mismo directorio padre.
+
+Todas las rutas relativas en READMEs, notebooks y scripts que dicen
+`infra/docker/...` asumen que este repo está clonado como
+`infra-curso-mlops/` junto a quien lo referencia, es decir la ruta
+completa es `../infra-curso-mlops/infra/docker/...` (ajusta el número
+de `../` según la profundidad de quien lo referencia).
+
+## Cómo levantar el stack
+
+```bash
+cd infra-curso-mlops/infra/docker
+cp .env.example .env
+docker compose up -d
+```
+
+Ver `infra/gobernanza-accesos.md` para las credenciales por rol y caso,
+y `infra/etl-raw-a-curated/README.md` para el flujo de carga por caso.

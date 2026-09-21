@@ -1,0 +1,4 @@
+infra/docker/airflow/logs/*
+!infra/docker/airflow/logs/.gitkeep
+infra/docker/.env
+.DS_Store
